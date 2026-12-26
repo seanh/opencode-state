@@ -1,0 +1,16 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: Persist OpenCode state
+description: Persist OpenCode state across sandbox removal
+version: "${{ kit.args.version }}"
+requires: [opencode]
+args:
+  version:
+    required: true
+    buildArg: VERSION
+capabilities:
+  - type: com.docker.sandbox/volume@1
+    config:
+      path: /home/agent/.local/state/opencode
+      mode: "0700"
